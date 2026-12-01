@@ -34,7 +34,29 @@ Philm uploads video to Gemini 2.5 Flash and returns structured philosophical ana
 | `--hauntology` | Fisher/Han/Curtis | What futures were cancelled? What smoothness conceals? |
 | `--sizzle` | Production | Analysis for sizzle reel editing (shots, pacing, emotion). |
 
+More lenses: `--bazin`, `--chion`, `--eisenstein`, `--greenberg`, `--haraway`, `--marks`, `--ngai`, `--ranciere`, `--sontag`
+
 Plus basic extraction modes: `--captions`, `--paragraph`, `--key-moments`, `--table`, `--chart`
+
+## Editing
+
+The same footage drives a set of editing engines. Each answers one question differently: what decides the next cut?
+
+| Engine | What decides the cut |
+|--------|----------------------|
+| `affect_score.py` | The track. Its loudness and structure become an intensity curve, and clips are cast to it from their `--affect` readings |
+| `carti_cut.py` | The beat, with kick-fired looks and lip-sync takes aligned to the song |
+| `embed_cut.py` | The previous image: drift to a near one or jump to a far one, using a local EmbeddingGemma 2 index |
+| `drift_cut.py` | The clock. Color drains and compression accumulates across the track |
+| `ez_mv_app.py` | EZ_MV, a Streamlit front end for beat-sync and drift |
+
+```bash
+uv run python scripts/affect_score.py --audio track.wav --variations 3
+uv run python scripts/carti_cut.py --music track.wav --clips ./footage
+uv run streamlit run scripts/ez_mv_app.py
+```
+
+`affect_score.py` casts from a catalogue built by `batch_cloud_scan.py`. The editing engines are in active development.
 
 ## Installation
 
